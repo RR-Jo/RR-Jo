@@ -128,26 +128,6 @@
         ]
       },
       {
-        "name": "Toki",
-        "packageName": "eu.kanade.tachiyomi.extension.ko.ntktoki",
-        "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntktoki-v1.4.38.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntktoki.png"
-        },
-        "extensionLib": "1.4",
-        "versionCode": "38",
-        "versionName": "1.4.38",
-        "contentWarning": "CONTENT_WARNING_NSFW",
-        "sources": [
-          {
-            "id": "7112614124391598190",
-            "name": "Toki Webtoon",
-            "language": "ko",
-            "homeUrl": ""
-          }
-        ]
-      },
-      {
         "name": "WFWF 웹툰·만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.wfwfv1",
         "resources": {
