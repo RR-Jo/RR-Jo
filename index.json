@@ -31,12 +31,12 @@
         "name": "Blacktoon 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.blacktoon",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon-v1.4.14.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon-v1.4.15.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon.png?v=2"
         },
         "extensionLib": "1.4",
-        "versionCode": "14",
-        "versionName": "1.4.14",
+        "versionCode": "15",
+        "versionName": "1.4.15",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
@@ -131,12 +131,12 @@
         "name": "WFWF 웹툰·만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.wfwfv1",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1-v1.4.9.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1-v1.4.10.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1.png?v=2"
         },
         "extensionLib": "1.4",
-        "versionCode": "9",
-        "versionName": "1.4.9",
+        "versionCode": "10",
+        "versionName": "1.4.10",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
