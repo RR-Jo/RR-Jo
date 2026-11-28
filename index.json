@@ -12,7 +12,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.toon11",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11-v1.4.8.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "8",
@@ -32,7 +32,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.blacktoon",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon-v1.4.14.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "14",
@@ -52,7 +52,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.ntkmangatest",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest-v1.4.8.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "8",
@@ -72,7 +72,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.ntk",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntk-v1.4.33.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntk.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntk.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "33",
@@ -92,7 +92,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.sbxhmanga",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhmanga-v1.4.18.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhmanga.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhmanga.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "18",
@@ -112,7 +112,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.sbxhwebtoon",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhwebtoon-v1.4.10.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhwebtoon.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhwebtoon.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "10",
@@ -132,7 +132,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.wfwfv1",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1-v1.4.9.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "9",
@@ -158,7 +158,7 @@
         "packageName": "eu.kanade.tachiyomi.extension.ko.tokkisignal",
         "resources": {
           "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.4.5.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal.png"
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal.png?v=2"
         },
         "extensionLib": "1.4",
         "versionCode": "5",
