@@ -2,6 +2,9 @@
   "name": "RR-Jo",
   "badgeLabel": "RRJO",
   "signingKey": "c01ce96b2a89da2e1deef8e8d248121667e7ca9262aceeb9ec481308d046e9c7",
+  "contact": {
+    "website": "https://github.com/RR-Jo/RR-Jo"
+  },
   "extensionList": {
     "extensions": [
       {
