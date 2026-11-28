@@ -11,12 +11,12 @@
         "name": "11toon 만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.toon11",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11-v1.4.7.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11-v1.4.8.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "7",
-        "versionName": "1.4.7",
+        "versionCode": "8",
+        "versionName": "1.4.8",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
@@ -31,12 +31,12 @@
         "name": "Blacktoon 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.blacktoon",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon-v1.4.13.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon-v1.4.14.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.blacktoon.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "13",
-        "versionName": "1.4.13",
+        "versionCode": "14",
+        "versionName": "1.4.14",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
@@ -51,12 +51,12 @@
         "name": "Newtoki 만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.ntkmangatest",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest-v1.4.7.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest-v1.4.8.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "7",
-        "versionName": "1.4.7",
+        "versionCode": "8",
+        "versionName": "1.4.8",
         "contentWarning": "CONTENT_WARNING_NSFW",
         "sources": [
           {
@@ -71,12 +71,12 @@
         "name": "Newtoki 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.ntk",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntk-v1.4.32.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntk-v1.4.33.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntk.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "32",
-        "versionName": "1.4.32",
+        "versionCode": "33",
+        "versionName": "1.4.33",
         "contentWarning": "CONTENT_WARNING_NSFW",
         "sources": [
           {
@@ -91,12 +91,12 @@
         "name": "SBXH 만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.sbxhmanga",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhmanga-v1.4.17.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhmanga-v1.4.18.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhmanga.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "17",
-        "versionName": "1.4.17",
+        "versionCode": "18",
+        "versionName": "1.4.18",
         "contentWarning": "CONTENT_WARNING_NSFW",
         "sources": [
           {
@@ -111,12 +111,12 @@
         "name": "SBXH 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.sbxhwebtoon",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhwebtoon-v1.4.9.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhwebtoon-v1.4.10.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.sbxhwebtoon.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "9",
-        "versionName": "1.4.9",
+        "versionCode": "10",
+        "versionName": "1.4.10",
         "contentWarning": "CONTENT_WARNING_NSFW",
         "sources": [
           {
@@ -131,12 +131,12 @@
         "name": "WFWF 웹툰·만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.wfwfv1",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1-v1.4.8.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1-v1.4.9.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.wfwfv1.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "8",
-        "versionName": "1.4.8",
+        "versionCode": "9",
+        "versionName": "1.4.9",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
@@ -157,12 +157,12 @@
         "name": "토끼 신호등",
         "packageName": "eu.kanade.tachiyomi.extension.ko.tokkisignal",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.4.4.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.4.5.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal.png"
         },
         "extensionLib": "1.4",
-        "versionCode": "4",
-        "versionName": "1.4.4",
+        "versionCode": "5",
+        "versionName": "1.4.5",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
