@@ -31,12 +31,12 @@
         "name": "네이버 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.navercomic",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.navercomic-v1.6.2.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.navercomic.png?v=2"
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.navercomic-v1.6.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.navercomic.png?v=3"
         },
         "extensionLib": "1.6",
-        "versionCode": "106002",
-        "versionName": "1.6.2",
+        "versionCode": "106003",
+        "versionName": "1.6.3",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
