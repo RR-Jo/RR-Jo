@@ -28,6 +28,38 @@
         ]
       },
       {
+        "name": "네이버 웹툰",
+        "packageName": "eu.kanade.tachiyomi.extension.ko.navercomic",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.navercomic-v1.6.2.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.navercomic.png?v=2"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106002",
+        "versionName": "1.6.2",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "1311262507446028482",
+            "name": "Naver Webtoon",
+            "language": "ko",
+            "homeUrl": "https://comic.naver.com"
+          },
+          {
+            "id": "3983114856627782141",
+            "name": "Naver Webtoon Best Challenge",
+            "language": "ko",
+            "homeUrl": "https://comic.naver.com"
+          },
+          {
+            "id": "4487676425355815867",
+            "name": "Naver Webtoon Challenge",
+            "language": "ko",
+            "homeUrl": "https://comic.naver.com"
+          }
+        ]
+      },
+      {
         "name": "Newtoki 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.ntk",
         "resources": {
@@ -151,12 +183,12 @@
         "name": "토끼 신호등",
         "packageName": "eu.kanade.tachiyomi.extension.ko.tokkisignal",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.6.12.apk",
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.6.13.apk",
           "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal.png?v=2"
         },
         "extensionLib": "1.6",
-        "versionCode": "12",
-        "versionName": "1.6.12",
+        "versionCode": "13",
+        "versionName": "1.6.13",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
