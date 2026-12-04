@@ -8,26 +8,6 @@
   "extensionList": {
     "extensions": [
       {
-        "name": "11toon 만화",
-        "packageName": "eu.kanade.tachiyomi.extension.ko.toon11",
-        "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11-v1.6.9.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11.png?v=2"
-        },
-        "extensionLib": "1.6",
-        "versionCode": "9",
-        "versionName": "1.6.9",
-        "contentWarning": "CONTENT_WARNING_MIXED",
-        "sources": [
-          {
-            "id": "7453444343562083339",
-            "name": "11toon 만화",
-            "language": "ko",
-            "homeUrl": "https://11toon.com"
-          }
-        ]
-      },
-      {
         "name": "Blacktoon 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.blacktoon",
         "resources": {
@@ -48,26 +28,6 @@
         ]
       },
       {
-        "name": "Newtoki 만화",
-        "packageName": "eu.kanade.tachiyomi.extension.ko.ntkmangatest",
-        "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest-v1.6.9.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest.png?v=2"
-        },
-        "extensionLib": "1.6",
-        "versionCode": "9",
-        "versionName": "1.6.9",
-        "contentWarning": "CONTENT_WARNING_NSFW",
-        "sources": [
-          {
-            "id": "914716374353983362",
-            "name": "Newtoki 만화",
-            "language": "ko",
-            "homeUrl": ""
-          }
-        ]
-      },
-      {
         "name": "Newtoki 웹툰",
         "packageName": "eu.kanade.tachiyomi.extension.ko.ntk",
         "resources": {
@@ -82,6 +42,26 @@
           {
             "id": "2550257907927528396",
             "name": "Newtoki 웹툰",
+            "language": "ko",
+            "homeUrl": ""
+          }
+        ]
+      },
+      {
+        "name": "Newtoki 만화",
+        "packageName": "eu.kanade.tachiyomi.extension.ko.ntkmangatest",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest-v1.6.9.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.ntkmangatest.png?v=2"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "9",
+        "versionName": "1.6.9",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "914716374353983362",
+            "name": "Newtoki 만화",
             "language": "ko",
             "homeUrl": ""
           }
@@ -128,6 +108,86 @@
         ]
       },
       {
+        "name": "Toki 만화",
+        "packageName": "eu.kanade.tachiyomi.extension.ko.tokimanga",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokimanga-v1.6.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokimanga.png?v=2"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "1",
+        "versionName": "1.6.1",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "2606903052145541554",
+            "name": "Toki 만화",
+            "language": "ko",
+            "homeUrl": ""
+          }
+        ]
+      },
+      {
+        "name": "Toki 웹툰",
+        "packageName": "eu.kanade.tachiyomi.extension.ko.tokiwebtoon",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokiwebtoon-v1.6.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokiwebtoon.png?v=2"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "1",
+        "versionName": "1.6.1",
+        "contentWarning": "CONTENT_WARNING_NSFW",
+        "sources": [
+          {
+            "id": "864298028503919675",
+            "name": "Toki 웹툰",
+            "language": "ko",
+            "homeUrl": ""
+          }
+        ]
+      },
+      {
+        "name": "토끼 신호등",
+        "packageName": "eu.kanade.tachiyomi.extension.ko.tokkisignal",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.6.11.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal.png?v=2"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "11",
+        "versionName": "1.6.11",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "7187682377562189094",
+            "name": "토끼 신호등",
+            "language": "ko",
+            "homeUrl": ""
+          }
+        ]
+      },
+      {
+        "name": "11toon 만화",
+        "packageName": "eu.kanade.tachiyomi.extension.ko.toon11",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11-v1.6.9.apk",
+          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.toon11.png?v=2"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "9",
+        "versionName": "1.6.9",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "7453444343562083339",
+            "name": "11toon 만화",
+            "language": "ko",
+            "homeUrl": "https://11toon.com"
+          }
+        ]
+      },
+      {
         "name": "WFWF 웹툰·만화",
         "packageName": "eu.kanade.tachiyomi.extension.ko.wfwfv1",
         "resources": {
@@ -150,26 +210,6 @@
             "name": "WFWF 만화",
             "language": "ko",
             "homeUrl": "https://a14c.com"
-          }
-        ]
-      },
-      {
-        "name": "토끼 신호등",
-        "packageName": "eu.kanade.tachiyomi.extension.ko.tokkisignal",
-        "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal-v1.6.11.apk",
-          "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/eu.kanade.tachiyomi.extension.ko.tokkisignal.png?v=2"
-        },
-        "extensionLib": "1.6",
-        "versionCode": "11",
-        "versionName": "1.6.11",
-        "contentWarning": "CONTENT_WARNING_SAFE",
-        "sources": [
-          {
-            "id": "7187682377562189094",
-            "name": "토끼 신호등",
-            "language": "ko",
-            "homeUrl": ""
           }
         ]
       }
