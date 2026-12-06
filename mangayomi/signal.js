@@ -1,11 +1,11 @@
-const mangayomiSources=[{"id": 1287404101, "name": "토끼 신호등 만화", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.1", "isNsfw": false, "hasCloudflare": false, "itemType": 0, "isManga": true, "additionalParams": "{\"tab\": \"manga\"}"}, {"id": 1287404102, "name": "토끼 신호등 애니", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.1", "isNsfw": false, "hasCloudflare": false, "itemType": 1, "isManga": false, "additionalParams": "{\"tab\": \"anime\"}"}, {"id": 1287404103, "name": "토끼 신호등 소설", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.1", "isNsfw": false, "hasCloudflare": false, "itemType": 2, "isManga": false, "additionalParams": "{\"tab\": \"novel\"}"}];
+const mangayomiSources=[{"id": 1287404101, "name": "토끼 신호등 만화", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.2", "isNsfw": false, "hasCloudflare": false, "itemType": 0, "isManga": true, "additionalParams": "{\"tab\": \"manga\"}"}, {"id": 1287404102, "name": "토끼 신호등 애니", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.2", "isNsfw": false, "hasCloudflare": false, "itemType": 1, "isManga": false, "additionalParams": "{\"tab\": \"anime\"}"}, {"id": 1287404103, "name": "토끼 신호등 소설", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.2", "isNsfw": false, "hasCloudflare": false, "itemType": 2, "isManga": false, "additionalParams": "{\"tab\": \"novel\"}"}];
 
 /* RR-Jo 신호등 엔진: 현재 주소가 앱 요청으로 안 열리면 숨은 WebView로 한 번 더 확인하고,
    그래도 안 열릴 때만 번호 +1~+100을 50개씩 동시에 확인해서 정상/지연 주소로만 자동 변경한다.
    인증(Cloudflare) 필요 주소로는 바꾸지 않는다. */
 const RRJO = (() => {
   const UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
-  const MAP_KEY = "rrjo_signal_map", OK_KEY = "rrjo_signal_ok", RECHECK_MS = 10 * 60 * 1000;
+  const MAP_KEY = "rrjo_signal_map2", OK_KEY = "rrjo_signal_ok2", TITLE_KEY = "rrjo_signal_title", RECHECK_MS = 10 * 60 * 1000;
   const prefs = () => new SharedPreferences();
   const readJson = (k) => { try { return JSON.parse(prefs().getString(k, "") || "{}") || {}; } catch (e) { return {}; } };
   const writeJson = (k, v) => { try { prefs().setString(k, JSON.stringify(v)); } catch (e) {} };
@@ -24,15 +24,30 @@ const RRJO = (() => {
   const isChallenge = (body) => /cf-chl-|cf-turnstile|challenge-platform|<title>\s*Just a moment/i.test(body || "");
   const isParked = (body) => /sedoparking|parkingcrew|dan\.com|domain\s+(?:is\s+)?for\s+sale|godaddy|도메인.{0,10}판매/i.test(body || "");
   // 앱 요청으로 상태 확인: ok(정상) / slow(지연) / auth(인증 필요) / down(안 열림)
+  const titleOf = (body) => String((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(body || "") || [])[1] || "").replace(/\s+/g, " ").trim();
+  const words = (t) => String(t).split(/[^0-9A-Za-z가-힣]+/).filter((w) => w.length >= 2 && !/^\d+$/.test(w));
+  // 시간 제한: 앱 Client가 제한을 무시해도 7초면 끊는다
+  const limit = (p, ms) => Promise.race([p, new Promise((res) => setTimeout(() => res(null), ms))]);
+  // 앱 요청으로 상태 확인: ok(정상) / slow(지연) / auth(인증 필요) / down(안 열림)
   const probe = async (url, timeout = 6) => {
     const t0 = Date.now();
-    let r;
-    try { r = await new Client({ timeout }).get(clean(url) + "/", { "User-Agent": UA }); } catch (e) { return { state: "down", ms: Date.now() - t0 }; }
-    const ms = Date.now() - t0, code = Number(r && r.statusCode) || 0, body = String((r && r.body) || "");
+    let r = null;
+    try { r = await limit(new Client({ timeout, connectTimeout: 4 }).get(clean(url) + "/", { "User-Agent": UA }), (timeout + 1) * 1000); } catch (e) { r = null; }
+    if (!r) return { state: "down", ms: Date.now() - t0 };
+    const ms = Date.now() - t0, code = Number(r.statusCode) || 0, body = String(r.body || "");
     if (isChallenge(body) && (code === 403 || code === 503 || code === 429 || code === 200)) return { state: "auth", ms, code };
-    if (code >= 200 && code < 400 && body.length > 800 && !isParked(body)) return { state: ms > 4000 ? "slow" : "ok", ms, code };
+    if (code >= 200 && code < 400 && body.length > 3000 && !isParked(body)) return { state: ms > 4000 ? "slow" : "ok", ms, code, title: titleOf(body), body };
     return { state: "down", ms, code };
   };
+  // 새 번호 후보가 같은 사이트인지: 예전 제목 단어가 겹치거나, 주소 이름(예: newtoki)이 본문에 여러 번 나와야 인정
+  const sameSite = (cand, baseHost, oldTitle) => {
+    const t = cand.title || "";
+    if (oldTitle) { const ow = words(oldTitle); if (ow.some((w) => t.includes(w))) return true; }
+    const name = (/^(?:www\.)?([a-z]+)/i.exec(baseHost) || [])[1] || "";
+    if (name.length < 3) return false;
+    return (String(cand.body || "").match(new RegExp(name, "gi")) || []).length >= 5;
+  };
+  const rememberTitle = (url, title) => { if (!title) return; const m = readJson(TITLE_KEY); const n = (/^(?:www\.)?([a-z]+)/i.exec(hostOf(url)) || [])[1] || hostOf(url); if (m[n] !== title) { m[n] = title; writeJson(TITLE_KEY, m); } };
   // 숨은 WebView로 열어보기 (Cloudflare 확인을 WebView가 넘기면 살아있는 주소로 본다)
   const webAlive = async (url, timeout = 12) => {
     const host = hostOf(url).replace(/^www\./i, "");
@@ -42,22 +57,30 @@ const RRJO = (() => {
       "&&document.body&&document.body.innerText.length>200){clearInterval(t);window.flutter_inappwebview.callHandler('setResponse','ok');}}catch(e){}},500);})()";
     try { return String(await sendMessage("evaluateJavascriptViaWebview", JSON.stringify([clean(url) + "/", { "User-Agent": UA }, [js], timeout])) || "") === "ok"; } catch (e) { return false; }
   };
-  // +1~+range 를 size개씩 동시에 확인, 정상/지연 중 가장 낮은 번호 반환
-  const scan = async (url, range = 100, size = 50) => {
+  // +1~+range 를 size개씩 확인(한 번에 workers개만 동시에), 같은 사이트로 확인된 정상/지연 주소 중 가장 낮은 번호 반환
+  const scan = async (url, range = 100, size = 50, workers = 10) => {
     const p = parse(url);
     if (!p) return null;
+    const host = hostOf(url), name = (/^(?:www\.)?([a-z]+)/i.exec(host) || [])[1] || host;
+    const oldTitle = readJson(TITLE_KEY)[name] || "";
     for (let s = 1; s <= range; s += size) {
       const nums = [];
       for (let k = s; k < s + size && k <= range; k++) nums.push(p.num + k);
-      const res = await Promise.all(nums.map(async (n) => ({ n, url: p.make(n), ...(await probe(p.make(n))) })));
-      const good = res.filter((x) => x.state === "ok" || x.state === "slow").sort((a, b) => a.n - b.n);
-      if (good.length) return good[0];
+      const res = [];
+      let i = 0;
+      await Promise.all(Array.from({ length: Math.min(workers, nums.length) }, async () => {
+        while (i < nums.length) { const n = nums[i++]; res.push({ n, url: p.make(n), ...(await probe(p.make(n))) }); }
+      }));
+      const good = res.filter((x) => (x.state === "ok" || x.state === "slow") && sameSite(x, host, oldTitle)).sort((a, b) => a.n - b.n);
+      if (good.length) { const g = good[0]; delete g.body; return g; }
     }
     return null;
   };
   // 신호등 판정 한 번: 현재 주소 → (안 열리면) WebView → (그래도 안 열리면) 번호 탐색
   const check = async (url, noScan = false, first = null) => {
     const r = first || (await probe(url));
+    if (r.title) rememberTitle(url, r.title);
+    delete r.body;
     if (r.state !== "down") return { ...r, url: clean(url) };
     if (await webAlive(url)) return { state: "web", url: clean(url), ms: r.ms };
     const found = noScan ? null : await scan(url);
@@ -92,7 +115,7 @@ const RRJO = (() => {
       proto[name] = async function (...a) { await ensure(this, origGet); return f.apply(this, a); };
     }
   };
-  return { probe, webAlive, scan, check, install, parse, clean };
+  return { probe, webAlive, scan, check, install, parse, clean, rememberTitle };
 })();
 const SIGNAL_SITES = {
   manga: [
@@ -137,11 +160,13 @@ class DefaultExtension extends MProvider {
     const known = this.load("rrjo_signal_sites");
     const urls = sites.map(([key, , def]) => known[key] || def);
     const first = await Promise.all(urls.map((u) => RRJO.probe(u)));
+    first.forEach((r, i) => { if (r.title) RRJO.rememberTitle(urls[i], r.title); delete r.body; });
     // 안 열린 것만 WebView 확인 (WebView는 한 번에 하나씩, 12초 제한)
     const web = [];
     for (let i = 0; i < sites.length; i++) web[i] = first[i].state === "down" ? await RRJO.webAlive(urls[i]) : false;
     // 그래도 안 열린 사이트들은 번호 탐색을 동시에
-    const results = await Promise.all(sites.map(async ([key, label, def, fixed], i) => {
+    const results = [];
+    for (let i = 0; i < sites.length; i++) results.push(await (async ([key, label, def, fixed]) => {
       let r;
       if (first[i].state !== "down") r = { ...first[i], url: urls[i] };
       else if (web[i]) r = { state: "web", url: urls[i], ms: first[i].ms };
@@ -151,7 +176,7 @@ class DefaultExtension extends MProvider {
       }
       if (r.state === "moved") known[key] = r.url;
       return { key, label, def, fixed: !!fixed, ...r };
-    }));
+    })(sites[i]));
     this.save("rrjo_signal_sites", known);
     this.save("rrjo_signal_last", { t: Date.now(), results });
     return results;
