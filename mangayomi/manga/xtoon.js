@@ -1,0 +1,97 @@
+const mangayomiSources=[{id:12569124,name:"xtoon \uc6f9\ud230",lang:"ko",baseUrl:"https://newxtoon5.com",version:"1.0.11",isNsfw:!1}],USER_AGENT="Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",IMAGE_ACCEPT="image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",FILTERS=[["category","\ubd84\ub958",[["\uc77c\ubc18\ub9cc\ud654","\uc77c\ubc18\ub9cc\ud654"],["BL\xb7GL","BL\xb7GL"],["\uc131\uc778","\uc131\uc778"]]],["weekday","\uc694\uc77c",[["\uc804\uccb4",""]].concat([..."\uc6d4\ud654\uc218\ubaa9\uae08\ud1a0\uc77c"].map(t=>[t,t]))],["genre","\uc7a5\ub974",[["\uc804\uccb4",""],["\ub85c\ub9e8\uc2a4","1"],["\ud310\ud0c0\uc9c0","2"],["\uc561\uc158","3"],["\ub4dc\ub77c\ub9c8","4"],["\uac1c\uadf8/\ucf54\ubbf8\ub514","6"],["\ub85c\ub9e8\uc2a4\ud310\ud0c0\uc9c0","2739"],["\ubb34\ud611/\uc0ac\uadf9","2743"],["\uc131\uc7a5\ubb3c","2753"],["\ubcf5\uc218","2754"],["\ube59\uc758","2757"],["\ub2ec\ub2ec\ubb3c","2771"],["\uba3c\uce58\ud0a8","2772"],["\uc18c\uc124\uc6d0\uc791","2774"],["\uc655\uc871/\uadc0\uc871","2777"],["\uc131\uc7a5","2874"],["\ub2a5\ub825\ub140","2902"],["\ub85c\ub9e8\ud2f1\ucf54\ubbf8\ub514","2903"],["\ub2e4\uc815\ub0a8","2904"],["\ub2a5\ub825\ub0a8","2905"],["\uc644\uacb0\ub85c\ub9e8\uc2a4","3266"]]],["status","\uc0c1\ud0dc",[["\uc804\uccb4",""],["\uc5f0\uc7ac\uc911","\uc5f0\uc7ac\uc911"],["\uc644\uacb0","\uc644\uacb0"]]],["platform","\ud50c\ub7ab\ud3fc",[["\uc804\uccb4",""],["\uce74\uce74\uc624\ud398\uc774\uc9c0","kakao-page"],["\ub124\uc774\ubc84","naver"],["\ub808\uc9c4","lezhin"],["\ub9ac\ub514","ridi"],["\ud0d1\ud230","toptoon"],["\ubd04\ud230","bomtoon"],["\ubbf8\uc2a4\ud130\ube14\ub8e8","mrblue"],["\ud22c\ubbf9\uc2a4","toomics"],["\ud53c\ub108\ud230","peanutoon"],["\ucf54\ubbf8\ucf54","comico"]]],["sort","\uc815\ub82c",[["\ucd5c\uc2e0\uc21c",""],["\uc778\uae30\uc21c","popular"]]]],text=(t,e)=>String((e?t.selectFirst(e):t)?.text||"").trim(),attr=(t,e)=>String(t?.attr(e)||"").trim();class DefaultExtension extends MProvider{get supportsLatest(){return!0}get baseUrl(){const t=String((new SharedPreferences).get("base_url")||this.source.baseUrl).trim().replace(/\/+$/,"")||this.source.baseUrl;if(!/^https?:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?$/i.test(t))throw new Error("http:// \ub610\ub294 https://\ub85c \uc2dc\uc791\ud558\ub294 \uc0ac\uc774\ud2b8 \uc8fc\uc18c\ub97c \uc785\ub825\ud574 \uc8fc\uc138\uc694.");const e=/:(\d+)$/.exec(t)?.[1];if(e&&(Number(e)<1||Number(e)>65535))throw new Error("\uc62c\ubc14\ub978 \ud3ec\ud2b8 \ubc88\ud638\ub97c \uc785\ub825\ud574 \uc8fc\uc138\uc694.");return"https://newxtoon4.com"===t?this.source.baseUrl:t}get client(){return this._client||(this._client=new Client({timeout:15,connectTimeout:5}))}getHeaders(t){return{"User-Agent":USER_AGENT,Referer:t||this.baseUrl+"/"}}getSourcePreferences(){return[{key:"base_url",editTextPreference:{title:"\uc0ac\uc774\ud2b8 \uc8fc\uc18c",summary:"\uc804\uccb4 \uc0ac\uc774\ud2b8 \uc8fc\uc18c\ub97c \uc785\ub825\ud569\ub2c8\ub2e4. \ube44\uc6b0\uba74 \uae30\ubcf8 \uc8fc\uc18c\ub85c \ub3cc\uc544\uac11\ub2c8\ub2e4.",value:this.source.baseUrl,dialogTitle:"\uc0ac\uc774\ud2b8 \uc8fc\uc18c",dialogMessage:"\uc608: https://newxtoon5.com/"}}]}async fetch(t,e=this.getHeaders()){for(let s=0;s<2;s++){let r;try{r=await this.client.get(this.baseUrl+t,e)}catch(t){if(1===s)throw t}if(r){if(r.statusCode>=200&&r.statusCode<300){if(/<title>\s*Just a moment|id=["']cf-chl/i.test(r.body))throw new Error("WebView\uc5d0\uc11c \uc0ac\uc774\ud2b8 \uc778\uc99d\uc744 \uc644\ub8cc\ud55c \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694.");return r.body}if(1===s||![408,500,502,503,504].includes(r.statusCode))throw new Error(`\uc0ac\uc774\ud2b8 \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP ${r.statusCode}).`)}await new Promise(t=>setTimeout(t,1e3))}}async document(t){const e=await this.fetch(t);return new Document(e.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,"")).body}path(t,e=!1){let s=String(t).trim().replace(/^https?:\/\/[^/]+(?=\/)/i,"").split(/[?#]/)[0];const r=e?/^\/comics\/(\d+)\/chapters\/(\d+)\/?$/.exec(s):/^\/comics\/(\d+)\/?$/.exec(s);if(!r)throw new Error(e?"\uc62c\ubc14\ub978 \ud68c\ucc28 \uc8fc\uc18c\uac00 \uc544\ub2d9\ub2c8\ub2e4.":`\uc798\ubabb\ub41c \uc791\ud488 \uc8fc\uc18c\uc785\ub2c8\ub2e4: ${t}`);return{id:r[1],chapterId:r[2]||"",path:e?`/comics/${r[1]}/chapters/${r[2]}`:`/comics/${r[1]}`}}imageAddress(t){for(const e of["data-src","data-original","src"]){let s=attr(t,e);if(s&&(s.startsWith("//")?s="https:"+s:s.startsWith("/")&&(s=this.baseUrl+s),/^https?:\/\/[^\s\\]+$/i.test(s)))return s}return""}listPath(t,e){return"/comics?"+FILTERS.map(([t])=>[t,e[t]||""]).filter(([,t])=>""!==t).map(([t,e])=>`${t}=${encodeURIComponent(e)}`).concat(`page=${t}`).join("&")}async listing(t){const e=await this.document(t),s=new Map;for(const t of e.select("a.comic-link[href]")){const e=attr(t,"href").replace(/^https?:\/\/[^/]+(?=\/)/i,"").split(/[?#]/)[0],r=/^\/comics\/(\d+)\/?$/.exec(e)?.[1];if(!r||s.has(r))continue;const i=t.selectFirst("h3"),a=attr(i,"title")||text(i);a&&s.set(r,{name:a,link:`/comics/${r}`,imageUrl:this.imageAddress(t.selectFirst("img.cover-image"))})}return{list:[...s.values()],hasNextPage:e.select('a[aria-label="\ub2e4\uc74c \ud398\uc774\uc9c0"]').length>0}}getPopular(t){return this.listing(this.listPath(t,{category:"\uc77c\ubc18\ub9cc\ud654",sort:"popular"}))}getLatestUpdates(t){return this.listing(this.listPath(t,{category:"\uc77c\ubc18\ub9cc\ud654",sort:"latest"}))}search(t,e,s){if(t=String(t||"").trim())return this.listing(`/search?q=${encodeURIComponent(t)}&page=${e}`);const r={};for(const[t,,e]of FILTERS){const i=(s||[]).find(e=>e.type===t);r[t]=i&&i.values?i.values[i.state]?.value??e[0][1]:e[0][1]}return this.listing(this.listPath(e,r))}getFilterList(){return[{type_name:"HeaderFilter",name:"\uac80\uc0c9\uc5b4\uac00 \uc788\uc73c\uba74 \ud544\ud130\ub294 \ubb34\uc2dc\ub429\ub2c8\ub2e4"}].concat(FILTERS.map(([t,e,s])=>({type_name:"SelectFilter",type:t,name:e,state:0,values:s.map(([t,e])=>({type_name:"SelectOption",name:t,value:e}))})))}siblingsText(t){const e=[text(t)];for(const s of["previousElementSibling","nextElementSibling"]){let r=t;for(let t=0;t<10&&r;t++)r=r[s],r&&e.push(text(r))}return e.join(" ")}date(t){const e=/^(\d{4})\.(\d{2})\.(\d{2})/.exec(String(t||"").trim()),s=e?Date.parse(`${e[1]}-${e[2]}-${e[3]}T00:00:00+09:00`):NaN;return Number.isFinite(s)?String(s):null}async chapters(t){const e={...this.getHeaders(`${this.baseUrl}/comics/${t}`),Accept:"application/json","X-Requested-With":"XMLHttpRequest"},s=new Map;let r=1;for(;;){let i;try{i=JSON.parse(await this.fetch(`/comics/${t}/chapters?page=${r}&sort=latest`,e))}catch(t){throw t instanceof SyntaxError?new Error("\ud68c\ucc28 \ubaa9\ub85d \ud615\uc2dd\uc774 \uc62c\ubc14\ub974\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."):t}const a=Array.isArray(i?.chapters)?i.chapters:[];for(const e of a){const r=String(e?.id??"").trim();/^\d+$/.test(r)&&!s.has(r)&&s.set(r,{name:String(e.title||"").trim()||`\ud68c\ucc28 ${r}`,url:`/comics/${t}/chapters/${r}`,dateUpload:this.date(e.date)})}const n=i?.next_page;if(null==n||!i.has_more||Number(n)<=r||!a.length||Number(n)>500)break;r=Number(n)}return[...s.values()].map((t,e)=>({...t,name:`${s.size-e} - ${t.name}`}))}async getDetail(t){const{id:e,path:s}=this.path(t),r=await this.document(s),i=r.selectFirst("#comic-title"),a=text(i);if(!a)throw new Error("\uc791\ud488 \uc815\ubcf4\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. WebView\uc5d0\uc11c \uc8fc\uc18c\ub97c \ud655\uc778\ud574 \uc8fc\uc138\uc694.");const n=this.siblingsText(i),o=new Set(r.select("[data-comic-genres] a").map(t=>text(t).replace(/^#/,"")).filter(Boolean));return{name:a,link:s,imageUrl:this.imageAddress(r.selectFirst("img.mobile-comic-cover")),author:text(i.nextElementSibling),description:text(r,"[data-comic-description]"),genre:[...o],status:n.includes("\uc644\uacb0")?1:n.includes("\uc5f0\uc7ac")?0:5,chapters:await this.chapters(e)}}async getPageList(t){const{path:e}=this.path(t,!0),s=this.baseUrl+e,r=await this.document(e),i={...this.getHeaders(s),Accept:IMAGE_ACCEPT},a=r.select("#comic-reader [data-reader-page] img[data-reader-image][src]").map(t=>this.imageAddress(t)).filter(Boolean).map(t=>({url:t,headers:i}));if(!a.length)throw new Error("\ud68c\ucc28\uc5d0\uc11c \uc774\ubbf8\uc9c0\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. WebView\uc5d0\uc11c \ud68c\ucc28\ub97c \ud655\uc778\ud574 \uc8fc\uc138\uc694.");return a}}
+
+/* RR-Jo 신호등 엔진: 현재 주소가 앱 요청으로 안 열리면 숨은 WebView로 한 번 더 확인하고,
+   그래도 안 열릴 때만 번호 +1~+100을 50개씩 동시에 확인해서 정상/지연 주소로만 자동 변경한다.
+   인증(Cloudflare) 필요 주소로는 바꾸지 않는다. */
+const RRJO = (() => {
+  const UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
+  const MAP_KEY = "rrjo_signal_map", OK_KEY = "rrjo_signal_ok", RECHECK_MS = 10 * 60 * 1000;
+  const prefs = () => new SharedPreferences();
+  const readJson = (k) => { try { return JSON.parse(prefs().getString(k, "") || "{}") || {}; } catch (e) { return {}; } };
+  const writeJson = (k, v) => { try { prefs().setString(k, JSON.stringify(v)); } catch (e) {} };
+  const clean = (u) => String(u || "").trim().replace(/\/+$/, "");
+  const hostOf = (u) => (/^https?:\/\/([^\/:?#]+)/i.exec(clean(u)) || [])[1] || "";
+  // 주소에서 번호 자리 찾기: 호스트의 마지막 숫자 묶음 (예: blacktoon570.com, a101.aniweek.com, 020.bookkor.com)
+  const parse = (u) => {
+    const url = clean(u), host = hostOf(url);
+    if (!host || /b-cdn\.net$/i.test(host)) return null;
+    const m = /^(.*?)(\d+)(\D*)$/.exec(host);
+    if (!m) return null;
+    const pad = m[2].length > 1 && m[2][0] === "0" ? m[2].length : 0;
+    const scheme = /^https?:\/\//i.exec(url)[0];
+    return { num: Number(m[2]), make: (n) => scheme + m[1] + (pad ? String(n).padStart(pad, "0") : String(n)) + m[3] };
+  };
+  const isChallenge = (body) => /cf-chl-|cf-turnstile|challenge-platform|<title>\s*Just a moment/i.test(body || "");
+  const isParked = (body) => /sedoparking|parkingcrew|dan\.com|domain\s+(?:is\s+)?for\s+sale|godaddy|도메인.{0,10}판매/i.test(body || "");
+  // 앱 요청으로 상태 확인: ok(정상) / slow(지연) / auth(인증 필요) / down(안 열림)
+  const probe = async (url, timeout = 8) => {
+    const t0 = Date.now();
+    let r;
+    try { r = await new Client({ timeout }).get(clean(url) + "/", { "User-Agent": UA }); } catch (e) { return { state: "down", ms: Date.now() - t0 }; }
+    const ms = Date.now() - t0, code = Number(r && r.statusCode) || 0, body = String((r && r.body) || "");
+    if (isChallenge(body) && (code === 403 || code === 503 || code === 429 || code === 200)) return { state: "auth", ms, code };
+    if (code >= 200 && code < 400 && body.length > 800 && !isParked(body)) return { state: ms > 4000 ? "slow" : "ok", ms, code };
+    return { state: "down", ms, code };
+  };
+  // 숨은 WebView로 열어보기 (Cloudflare 확인을 WebView가 넘기면 살아있는 주소로 본다)
+  const webAlive = async (url, timeout = 20) => {
+    const host = hostOf(url).replace(/^www\./i, "");
+    const js = "(function(){var n=0,t=setInterval(function(){n++;try{var h=location.hostname.replace(/^www\\./i,'');" +
+      "if(h===" + JSON.stringify(host) + "&&document.readyState!=='loading'&&!/just a moment/i.test(document.title)" +
+      "&&!document.querySelector('#challenge-running,#cf-chl-widget,.cf-turnstile,#challenge-form,#challenge-error-text')" +
+      "&&document.body&&document.body.innerText.length>200){clearInterval(t);window.flutter_inappwebview.callHandler('setResponse','ok');}}catch(e){}},500);})()";
+    try { return String(await sendMessage("evaluateJavascriptViaWebview", JSON.stringify([clean(url) + "/", { "User-Agent": UA }, [js], timeout])) || "") === "ok"; } catch (e) { return false; }
+  };
+  // +1~+range 를 size개씩 동시에 확인, 정상/지연 중 가장 낮은 번호 반환
+  const scan = async (url, range = 100, size = 50) => {
+    const p = parse(url);
+    if (!p) return null;
+    for (let s = 1; s <= range; s += size) {
+      const nums = [];
+      for (let k = s; k < s + size && k <= range; k++) nums.push(p.num + k);
+      const res = await Promise.all(nums.map(async (n) => ({ n, url: p.make(n), ...(await probe(p.make(n))) })));
+      const good = res.filter((x) => x.state === "ok" || x.state === "slow").sort((a, b) => a.n - b.n);
+      if (good.length) return good[0];
+    }
+    return null;
+  };
+  // 신호등 판정 한 번: 현재 주소 → (안 열리면) WebView → (그래도 안 열리면) 번호 탐색
+  const check = async (url, noScan = false, first = null) => {
+    const r = first || (await probe(url));
+    if (r.state !== "down") return { ...r, url: clean(url) };
+    if (await webAlive(url)) return { state: "web", url: clean(url), ms: r.ms };
+    const found = noScan ? null : await scan(url);
+    if (found) return { state: "moved", url: found.url, ms: found.ms, from: clean(url), found: found.state };
+    return { state: "down", url: clean(url), ms: r.ms };
+  };
+  const learned = (orig) => { const m = readJson(MAP_KEY); return m[clean(orig)] || orig; };
+  const ensure = async (ext, origGet) => {
+    try {
+      const orig = clean(origGet.call(ext));
+      if (!parse(orig)) return;
+      const cur = learned(orig), ok = readJson(OK_KEY);
+      if (ok.url === cur && Date.now() - Number(ok.t || 0) < RECHECK_MS) return;
+      const r = await check(cur);
+      if (r.state === "moved") {
+        const m = readJson(MAP_KEY); m[orig] = r.url; writeJson(MAP_KEY, m);
+        writeJson(OK_KEY, { url: r.url, t: Date.now() });
+      } else if (r.state !== "down") writeJson(OK_KEY, { url: cur, t: Date.now() });
+    } catch (e) {}
+  };
+  // 소스 클래스에 설치: baseUrl을 학습된 주소로 바꾸고, 사이트에 접속하는 함수 앞에서 한 번 점검
+  const install = (Cls) => {
+    const proto = Cls.prototype;
+    const d = Object.getOwnPropertyDescriptor(proto, "baseUrl");
+    if (!d || !d.get) return;
+    const origGet = d.get;
+    Object.defineProperty(proto, "baseUrl", { configurable: true, get() { const o = origGet.call(this); return parse(o) ? learned(o) : o; } });
+    if (typeof proto.siteUrl === "function") { const f = proto.siteUrl; proto.siteUrl = function (...a) { const o = f.apply(this, a); return parse(o) ? learned(o) : o; }; }
+    for (const name of ["getPopular", "getLatestUpdates", "search", "getDetail", "getPageList", "getVideoList", "getHtmlContent"]) {
+      const f = proto[name];
+      if (typeof f !== "function") continue;
+      proto[name] = async function (...a) { await ensure(this, origGet); return f.apply(this, a); };
+    }
+  };
+  return { probe, webAlive, scan, check, install, parse, clean };
+})();
+RRJO.install(DefaultExtension);
