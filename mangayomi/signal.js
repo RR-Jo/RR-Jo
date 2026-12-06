@@ -1,4 +1,4 @@
-const mangayomiSources=[{"id": 1287404101, "name": "토끼 신호등 만화", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.0", "isNsfw": false, "hasCloudflare": false, "itemType": 0, "isManga": true, "additionalParams": "{\"tab\": \"manga\"}"}, {"id": 1287404102, "name": "토끼 신호등 애니", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.0", "isNsfw": false, "hasCloudflare": false, "itemType": 1, "isManga": false, "additionalParams": "{\"tab\": \"anime\"}"}, {"id": 1287404103, "name": "토끼 신호등 소설", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.0", "isNsfw": false, "hasCloudflare": false, "itemType": 2, "isManga": false, "additionalParams": "{\"tab\": \"novel\"}"}];
+const mangayomiSources=[{"id": 1287404101, "name": "토끼 신호등 만화", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.1", "isNsfw": false, "hasCloudflare": false, "itemType": 0, "isManga": true, "additionalParams": "{\"tab\": \"manga\"}"}, {"id": 1287404102, "name": "토끼 신호등 애니", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.1", "isNsfw": false, "hasCloudflare": false, "itemType": 1, "isManga": false, "additionalParams": "{\"tab\": \"anime\"}"}, {"id": 1287404103, "name": "토끼 신호등 소설", "lang": "ko", "baseUrl": "https://github.com/RR-Jo/RR-Jo", "version": "1.0.1", "isNsfw": false, "hasCloudflare": false, "itemType": 2, "isManga": false, "additionalParams": "{\"tab\": \"novel\"}"}];
 
 /* RR-Jo 신호등 엔진: 현재 주소가 앱 요청으로 안 열리면 숨은 WebView로 한 번 더 확인하고,
    그래도 안 열릴 때만 번호 +1~+100을 50개씩 동시에 확인해서 정상/지연 주소로만 자동 변경한다.
@@ -24,7 +24,7 @@ const RRJO = (() => {
   const isChallenge = (body) => /cf-chl-|cf-turnstile|challenge-platform|<title>\s*Just a moment/i.test(body || "");
   const isParked = (body) => /sedoparking|parkingcrew|dan\.com|domain\s+(?:is\s+)?for\s+sale|godaddy|도메인.{0,10}판매/i.test(body || "");
   // 앱 요청으로 상태 확인: ok(정상) / slow(지연) / auth(인증 필요) / down(안 열림)
-  const probe = async (url, timeout = 8) => {
+  const probe = async (url, timeout = 6) => {
     const t0 = Date.now();
     let r;
     try { r = await new Client({ timeout }).get(clean(url) + "/", { "User-Agent": UA }); } catch (e) { return { state: "down", ms: Date.now() - t0 }; }
@@ -34,7 +34,7 @@ const RRJO = (() => {
     return { state: "down", ms, code };
   };
   // 숨은 WebView로 열어보기 (Cloudflare 확인을 WebView가 넘기면 살아있는 주소로 본다)
-  const webAlive = async (url, timeout = 20) => {
+  const webAlive = async (url, timeout = 12) => {
     const host = hostOf(url).replace(/^www\./i, "");
     const js = "(function(){var n=0,t=setInterval(function(){n++;try{var h=location.hostname.replace(/^www\\./i,'');" +
       "if(h===" + JSON.stringify(host) + "&&document.readyState!=='loading'&&!/just a moment/i.test(document.title)" +
@@ -137,13 +137,21 @@ class DefaultExtension extends MProvider {
     const known = this.load("rrjo_signal_sites");
     const urls = sites.map(([key, , def]) => known[key] || def);
     const first = await Promise.all(urls.map((u) => RRJO.probe(u)));
-    const results = [];
-    for (let i = 0; i < sites.length; i++) {
-      const [key, label, def, fixed] = sites[i];
-      const r = await RRJO.check(urls[i], !!fixed, first[i]);
-      if (r.state === "moved" && !fixed) known[key] = r.url;
-      results.push({ key, label, def, fixed: !!fixed, ...r });
-    }
+    // 안 열린 것만 WebView 확인 (WebView는 한 번에 하나씩, 12초 제한)
+    const web = [];
+    for (let i = 0; i < sites.length; i++) web[i] = first[i].state === "down" ? await RRJO.webAlive(urls[i]) : false;
+    // 그래도 안 열린 사이트들은 번호 탐색을 동시에
+    const results = await Promise.all(sites.map(async ([key, label, def, fixed], i) => {
+      let r;
+      if (first[i].state !== "down") r = { ...first[i], url: urls[i] };
+      else if (web[i]) r = { state: "web", url: urls[i], ms: first[i].ms };
+      else {
+        const f = fixed ? null : await RRJO.scan(urls[i]);
+        r = f ? { state: "moved", url: f.url, ms: f.ms, from: urls[i] } : { state: "down", url: urls[i], ms: first[i].ms };
+      }
+      if (r.state === "moved") known[key] = r.url;
+      return { key, label, def, fixed: !!fixed, ...r };
+    }));
     this.save("rrjo_signal_sites", known);
     this.save("rrjo_signal_last", { t: Date.now(), results });
     return results;
