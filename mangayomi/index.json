@@ -93,11 +93,11 @@
     "name": "Toki 만화",
     "lang": "ko",
     "baseUrl": "https://toki39.com",
-    "version": "1.0.26",
+    "version": "1.0.27",
     "isNsfw": false,
     "additionalParams": "{\"section\":\"manhwa\"}",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.26",
-    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/manga.png?v=1",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.27",
+    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/tokisplit.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
   {
@@ -114,11 +114,11 @@
     "name": "Toki 웹툰",
     "lang": "ko",
     "baseUrl": "https://toki39.com",
-    "version": "1.0.26",
+    "version": "1.0.27",
     "isNsfw": false,
     "additionalParams": "{\"section\":\"webtoon\"}",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.26",
-    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/webtoon.png?v=1",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.27",
+    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/tokisplit.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
   {
@@ -135,11 +135,11 @@
     "name": "SBXH 만화",
     "lang": "ko",
     "baseUrl": "https://toki39.com",
-    "version": "1.0.26",
+    "version": "1.0.27",
     "isNsfw": false,
     "additionalParams": "{\"section\":\"manhwa\",\"site\":\"sbxh\"}",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.26",
-    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/manga.png?v=1",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.27",
+    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/sbxhsplit.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
   {
@@ -156,11 +156,11 @@
     "name": "SBXH 웹툰",
     "lang": "ko",
     "baseUrl": "https://toki39.com",
-    "version": "1.0.26",
+    "version": "1.0.27",
     "isNsfw": false,
     "additionalParams": "{\"section\":\"webtoon\",\"site\":\"sbxh\"}",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.26",
-    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/webtoon.png?v=1",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.27",
+    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/sbxhsplit.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
   {
@@ -177,11 +177,11 @@
     "name": "Newtoki 만화",
     "lang": "ko",
     "baseUrl": "https://newtoki1.org",
-    "version": "1.0.26",
+    "version": "1.0.27",
     "isNsfw": false,
     "additionalParams": "{\"section\":\"manhwa\",\"site\":\"newtoki\"}",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.26",
-    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/manga.png?v=1",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.27",
+    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/newtokisplit.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
   {
@@ -198,11 +198,11 @@
     "name": "Newtoki 웹툰",
     "lang": "ko",
     "baseUrl": "https://newtoki1.org",
-    "version": "1.0.26",
+    "version": "1.0.27",
     "isNsfw": false,
     "additionalParams": "{\"section\":\"webtoon\",\"site\":\"newtoki\"}",
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.26",
-    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/webtoon.png?v=1",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/manga/toki.js?v=1.0.27",
+    "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/newtokisplit.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
   {
