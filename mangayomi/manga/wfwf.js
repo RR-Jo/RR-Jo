@@ -110,10 +110,11 @@ const RRJO = (() => {
   };
   // 신호등 판정 한 번: 현재 주소 → (안 열리면) WebView → (그래도 안 열리면) 번호 탐색
   // 넘어간 주소를 믿어도 되는지: 번호만 바뀐 같은 이름이면 열리기만 하면(인증 포함) 인정, 이름이 다르면 같은 사이트 검증까지 통과해야 인정
-  const acceptMove = async (from, to) => {
+  // strict(안내 페이지 링크): 열리기만 해선 안 되고 같은 사이트 검증까지 통과해야 인정 (소개 페이지 등으로 잘못 가는 것 방지)
+  const acceptMove = async (from, to, strict = false) => {
     const host = hostOf(from), name = (/^(?:www\.)?([a-z]+)/i.exec(host) || [])[1] || host;
     const t = await probe(to);
-    const sameName = stem(hostOf(to)) === stem(host);
+    const sameName = !strict && stem(hostOf(to)) === stem(host);
     if (sameName && t.state !== "down") { delete t.body; return { state: "moved", url: clean(to), ms: t.ms, from: clean(from), found: t.state }; }
     if (!sameName && (t.state === "ok" || t.state === "slow") && sameSite(t, host, readJson(TITLE_KEY)[name] || "")) { delete t.body; return { state: "moved", url: clean(to), ms: t.ms, from: clean(from), found: t.state }; }
     if (sameName && t.state === "down") { const w = await webAlive(to); if (w && w.ok) return { state: "moved", url: clean(to), ms: t.ms, from: clean(from), found: "web" }; }
@@ -124,7 +125,7 @@ const RRJO = (() => {
     if (r.title && !r.to) rememberTitle(url, r.title);
     delete r.body;
     // 웹은 새 주소로 넘어가는데 앱 요청은 옛 주소에 머무는 경우: 넘어간 주소로 바꾼다
-    if (r.to) { const mv = await acceptMove(url, r.to); if (mv) return mv; }
+    if (r.to) { const mv = await acceptMove(url, r.to, r.how === "notice"); if (mv) return mv; }
     if (r.state !== "down") { const { to, how, ...rest } = r; return { ...rest, url: clean(url) }; }
     // 안내 페이지는 WebView에선 열린 것처럼 보이므로 WebView 확인을 건너뛰고 번호 탐색으로
     const w = r.how === "notice" ? null : await webAlive(url);
