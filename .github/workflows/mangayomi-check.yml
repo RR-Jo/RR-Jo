@@ -1,0 +1,32 @@
+# 망가요미 검사: 기본 주소가 바뀌었는데 옛 주소 목록에 바로 전 주소가 빠져 있으면 빨간불(실패)로 알려 준다.
+# 고치기는 python3 mangayomi-tools/oldaddr.py . --fix 로 한다. 엔진 모의 테스트도 같이 돌린다.
+name: mangayomi-check
+on:
+  push:
+    paths:
+      - 'mangayomi/**'
+      - 'mangayomi-tools/**'
+  pull_request:
+    paths:
+      - 'mangayomi/**'
+      - 'mangayomi-tools/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 옛 주소 목록 검사
+        run: |
+          BASE="${{ github.event.before }}"
+          if [ "${{ github.ref_name }}" != "main" ] || [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE=origin/main; fi
+          echo "비교 기준: $BASE"
+          python3 mangayomi-tools/oldaddr.py . --base "$BASE"
+      - name: 엔진 모의 테스트
+        run: |
+          node mangayomi-tools/noticetest.js mangayomi-tools/engine.js | tee /tmp/a.txt
+          node mangayomi-tools/addrtest.js mangayomi-tools/engine.js | tee /tmp/b.txt
+          grep -q '결과: 10/10' /tmp/a.txt && grep -q '결과: 8/8' /tmp/b.txt
