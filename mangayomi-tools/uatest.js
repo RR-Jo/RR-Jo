@@ -9,7 +9,7 @@ const WEBVIEW_UA = 'Mozilla/5.0 (Linux; Android 14; SM-S918N Build/UP1A; wv) App
 const real = '<html><head><title>토끼 - 웹툰</title></head><body>' + Array.from({ length: 30 }, (_, i) => `<a href="/webtoon/${i}">작품 ${i} toki</a>`).join('') + '<p>' + 'x'.repeat(4000) + '</p></body></html>';
 const cf = '<html><head><title>Just a moment...</title></head><body><div id="cf-chl-widget"></div></body></html>';
 const host = (u) => (/^https?:\/\/([^\/:?#]+)/i.exec(u) || [])[1];
-function run(file, { passed, cfSites, browserOnly = [] }) {
+function run(file, { passed, cfSites, browserOnly = [], pref = {} }) {
   const store = {}, sent = [];
   const saved = passed ? { cookie: 'cf_clearance=abc', ua: WEBVIEW_UA } : null;
   const answer = (u, h) => {
@@ -25,7 +25,7 @@ function run(file, { passed, cfSites, browserOnly = [] }) {
     throw new Error('down');
   };
   const ctx = { console, Date, Math, JSON, Promise, setTimeout, Set, Map, Object, String, Number, RegExp, Array, Error, Uint8Array, Uint32Array, BigInt,
-    SharedPreferences: class { getString(k, d) { return store[k] ?? d } setString(k, v) { store[k] = v } get(k) { return undefined } },
+    SharedPreferences: class { getString(k, d) { return store[k] ?? d } setString(k, v) { store[k] = v } get(k) { return pref[k] } },
     Client: class { async get(u, h) { return answer(u, h); } async post(u, h) { return answer(u, h); } },
     Document: class { constructor() { this.body = { select: () => [], selectFirst: () => null, text: '' }; } },
     MProvider: class {},
@@ -48,6 +48,9 @@ const T = [
   ['E_앱요청이_웹뷰UA를_씀', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki39.com'] }); return r.sent.some((s) => s.ua === WEBVIEW_UA) ? '' : JSON.stringify(r.sent.slice(0, 3)); }],
   ['F_NEG_통과전엔_CF안내', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: false, cfSites: ['toki39.com'] }); return !r.ok && /Cloudflare 확인 화면|WebView/.test(r.msg) ? '' : '안내 없음: ' + r.msg; }],
   ['G_뉴토끼_CF없는곳_고정UA로_됨', async () => { const r = await popular('mangayomi/manga/toki.js', 'Newtoki 웹툰', { passed: false, cfSites: [], browserOnly: ['newtoki1.org'] }); return r.ok ? '' : r.msg; }],
+  // 1.0.34: 처음 깔 때 기본값이던 sbxh-cdn이 폰 설정에 남아 있으면 죽은 CDN 주소로 가서 Toki만 안 뜨던 문제
+  ['H_옛CDN설정_토끼만화도_직접접속', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki39.com'], pref: { site: 'sbxh_cdn' } }); return r.ok && r.sent.every((s) => s.host === 'toki39.com') ? '' : (r.msg || JSON.stringify(r.sent.map((s) => s.host))); }],
+  ['I_옛CDN설정_토끼소설도_직접접속', async () => { const r = await popular('mangayomi/novel/tokinovel.js', 'Toki 소설', { passed: true, cfSites: ['toki39.com'], pref: { site: 'sbxh_cdn' } }); return r.sent.length && r.sent.every((s) => s.host === 'toki39.com') ? '' : JSON.stringify(r.sent.map((s) => s.host)); }],
 ];
 (async () => {
   let pass = 0;
