@@ -1,4 +1,4 @@
-// 안내 페이지 모의 테스트: node noticetest.js 엔진파일
+// 안내 페이지 모의 테스트 12개: node noticetest.js 엔진파일
 const fs = require('fs'), vm = require('vm');
 const engine = fs.readFileSync(process.argv[2], 'utf8');
 const pad = (n) => '<script>' + 'var a=1;'.repeat(n) + '</script>';
@@ -15,8 +15,11 @@ const S = {
   g_NEG_normal_with_footer: { 'wfwf553.com': real().replace('</body>', '<footer>새 주소 안내: <a href="https://t.me/wfwf_999">텔레그램</a> <a href="https://partner-ad.com">광고</a><script>window.open("https://ad-pop.com")</script></footer></body>'), 'partner-ad.com': real(), 'ad-pop.com': real() },
   h_NEG_unrelated_site: { 'wfwf553.com': '<html><title>안내</title><body>새로운 주소: <a href="https://othersite9.com">이동</a></body></html>', 'othersite9.com': '<html><title>전혀 다른 쇼핑몰</title><body>' + Array.from({ length: 30 }, (_, i) => `<a href="/p${i}">상품</a>`).join('') + pad(400) + '</body></html>' },
   i_NEG_rich_mentions_down_next: { 'wfwf553.com': real().replace('</body>', '<p>다음 주소 안내: wfwf554.com</p></body>') },
+  // 앱이 리다이렉트를 몰래 따라가 새 주소 화면을 받은 경우 (블랙툰 570 → 571, 2026-12-11)
+  k_silent_redirect: { 'wfwf553.com': real().replace('</body>', '<img src="https://wfwf556.com/style/img/loading9.gif?313"><a href="https://wfwf66.com/cookie.html">쿠키</a></body>'), 'wfwf556.com': real() },
+  l_NEG_self_link_and_next: { 'wfwf553.com': real().replace('</body>', '<img src="https://wfwf553.com/logo.png"><a href="https://wfwf556.com">예비</a></body>'), 'wfwf556.com': real() },
 };
-const want = { j_real_wfwf553: 'https://wfwf556.com', a_button_only: 'https://wfwf556.com', b_text_only: 'https://wfwf556.com', c_meta_refresh_new_name: 'https://wolftoon1.com', d_js_protocol_relative: 'https://wfwf556.com', e_chain_new_name: 'https://wolftoon1.com', f_big_no_words: 'https://wfwf556.com', g_NEG_normal_with_footer: 'https://wfwf553.com', h_NEG_unrelated_site: 'https://wfwf553.com', i_NEG_rich_mentions_down_next: 'https://wfwf553.com' };
+const want = { j_real_wfwf553: 'https://wfwf556.com', a_button_only: 'https://wfwf556.com', b_text_only: 'https://wfwf556.com', c_meta_refresh_new_name: 'https://wolftoon1.com', d_js_protocol_relative: 'https://wfwf556.com', e_chain_new_name: 'https://wolftoon1.com', f_big_no_words: 'https://wfwf556.com', g_NEG_normal_with_footer: 'https://wfwf553.com', h_NEG_unrelated_site: 'https://wfwf553.com', i_NEG_rich_mentions_down_next: 'https://wfwf553.com', k_silent_redirect: 'https://wfwf556.com', l_NEG_self_link_and_next: 'https://wfwf553.com' };
 (async () => {
   let pass = 0;
   for (const [name, pages] of Object.entries(S)) {
