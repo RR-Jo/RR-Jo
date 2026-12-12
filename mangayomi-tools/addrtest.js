@@ -5,16 +5,16 @@ const engine = fs.readFileSync(process.argv[2], 'utf8');
 const real = '<html><head><title>늑대닷컴 - 최신 웹툰</title></head><body>' + Array.from({ length: 30 }, (_, i) => `<a href="/list?toon=${i}">웹툰 ${i} wfwf</a>`).join('') + '<script>' + 'var a=1;'.repeat(500) + '</script></body></html>';
 const cf = '<html><head><title>Just a moment...</title></head><body><div id="cf-chl-widget"></div></body></html>';
 const host = (u) => (/^https?:\/\/([^\/:?#]+)/i.exec(u) || [])[1];
-function make({ pages, setting = '', web = {}, popular }) {
+function make({ pages, setting = '', web = {}, popular, cfSrc = false }) {
   const store = { rrjo_signal_title: JSON.stringify({ wfwf: '늑대닷컴 - 최신 웹툰' }) };
   const ctx = { console, Date, Math, JSON, Promise, setTimeout, Set, Object, String, Number, RegExp, Array, Error,
     SharedPreferences: class { getString(k, d) { return store[k] ?? d } setString(k, v) { store[k] = v } get(k) { return k === 'site_url' ? setting : undefined } },
-    Client: class { async get(u) { const p = pages[host(u)]; if (p == null) throw new Error('down'); return { statusCode: p === cf ? 403 : 200, body: p, headers: {} }; } },
+    Client: class { async get(u) { const p = pages[host(u)]; if (p === 'HANG') return new Promise(() => {}); if (p == null) throw new Error('down'); return { statusCode: p === cf ? 403 : 200, body: p, headers: {} }; } },
     sendMessage: async (m, a) => { const u = JSON.parse(a)[0]; return web[host(u)] || ''; } };
   vm.createContext(ctx);
   ctx.popular = popular;
   vm.runInContext(engine + `
-    const mangayomiSources=[{id:1,name:"WFWF",baseUrl:"https://wfwf556.com"}];
+    const mangayomiSources=[{id:1,name:"WFWF",baseUrl:"https://wfwf556.com",hasCloudflare:${cfSrc}}];
     class DefaultExtension { constructor(){this.source=mangayomiSources[0]}
       get baseUrl(){ const s=new SharedPreferences().get("site_url"); return s||this.source.baseUrl }
       async getPopular(){ return popular(this.baseUrl) }
@@ -46,7 +46,7 @@ const T = [
   }],
   ['E_CF_오류를_안내로', async () => {
     const e = make({ pages: { 'wfwf556.com': cf }, popular: async () => { throw new Error('사이트 요청에 실패했습니다 (HTTP 403).'); } });
-    try { await e.getPopular(1); return '오류가 안 남'; } catch (x) { return /Cloudflare 확인 화면.*wfwf556\.com.*지구본\(웹뷰\)/.test(x.message) && /원래 오류: 사이트 요청에 실패/.test(x.message) ? '' : x.message; }
+    try { await e.getPopular(1); return '오류가 안 남'; } catch (x) { return /Cloudflare 확인 화면.*wfwf556\.com.*지구본\(웹뷰\)/.test(x.message) ? '' : x.message; }
   }],
   ['F_CF_빈목록도_안내', async () => {
     const e = make({ pages: { 'wfwf556.com': cf }, popular: async () => ({ list: [], hasNextPage: false }) });
@@ -58,8 +58,22 @@ const T = [
   }],
   ['H_CF_설정줄_상태표시', async () => {
     const e = make({ pages: { 'wfwf556.com': cf }, popular: ok });
-    await e.getPopular(1); const s = e.getSourcePreferences()[0].editTextPreference.summary;
+    try { await e.getPopular(1); } catch (x) {} const s = e.getSourcePreferences()[0].editTextPreference.summary;
     return /Cloudflare 확인 필요/.test(s) ? '' : s;
+  }],
+  // 1.0.9: Cloudflare 안내가 빨리 뜨는지
+  ['I_CF확인창_바로안내_목록요청안함', async () => {
+    let called = 0; const e = make({ pages: { 'wfwf556.com': cf }, popular: async (b) => { called++; return ok(b); } });
+    const t0 = Date.now(); try { await e.getPopular(1); return '안내 안 뜸'; } catch (x) { return /Cloudflare 확인 화면/.test(x.message) && !called && Date.now() - t0 < 2000 ? '' : x.message + ' called=' + called; }
+  }],
+  ['J_CF소스_무응답이면_7초안에_안내', async () => {
+    let called = 0; const e = make({ pages: { 'wfwf556.com': 'HANG' }, cfSrc: true, popular: async (b) => { called++; return ok(b); } });
+    const t0 = Date.now(); try { await e.getPopular(1); return '안내 안 뜸'; } catch (x) { const ms = Date.now() - t0; return /Cloudflare 확인 화면/.test(x.message) && !called && ms < 9000 ? '' : x.message + ' ms=' + ms; }
+  }],
+  ['K_통과후엔_바로_목록', async () => {
+    const pages = { 'wfwf556.com': cf }; const e = make({ pages, popular: ok });
+    try { await e.getPopular(1); } catch (x) {} pages['wfwf556.com'] = real; // 웹뷰에서 통과
+    const r = await e.getPopular(1); return r.list.length ? '' : '목록 없음';
   }],
 ];
 (async () => {

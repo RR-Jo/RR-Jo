@@ -1,5 +1,5 @@
 
-/* RR-Jo 신호등 엔진(1.0.8: Cloudflare 확인을 웹뷰에서 통과하면 앱 요청도 그 통과 기록(쿠키+웹뷰 브라우저 이름)을 쓰도록, 먼저 브라우저 이름(User-Agent)을 빼고 요청하고 막힐 때만 고정 이름으로 다시 요청. 1.0.7: 앱이 리다이렉트를 몰래 따라가 새 주소 화면을 받은 경우도 새 주소로 바꿈, 오류 나면 다음 재시도 때 바로 재점검. 1.0.6: 설정 맨 위에 "지금 쓰는 주소" 표시 + Cloudflare 확인창 안내 문구. 1.0.5: 안내 페이지 여러 형태 인식): 현재 주소가 앱 요청으로 안 열리면 숨은 WebView로 한 번 더 확인하고,
+/* RR-Jo 신호등 엔진(1.0.9: Cloudflare 확인이 필요한 사이트는 몇 분씩 기다리지 않고 약 7초 안에 안내 문구를 바로 띄움. 1.0.8: Cloudflare 확인을 웹뷰에서 통과하면 앱 요청도 그 통과 기록(쿠키+웹뷰 브라우저 이름)을 쓰도록, 먼저 브라우저 이름(User-Agent)을 빼고 요청하고 막힐 때만 고정 이름으로 다시 요청. 1.0.7: 앱이 리다이렉트를 몰래 따라가 새 주소 화면을 받은 경우도 새 주소로 바꿈, 오류 나면 다음 재시도 때 바로 재점검. 1.0.6: 설정 맨 위에 "지금 쓰는 주소" 표시 + Cloudflare 확인창 안내 문구. 1.0.5: 안내 페이지 여러 형태 인식): 현재 주소가 앱 요청으로 안 열리면 숨은 WebView로 한 번 더 확인하고,
    그래도 안 열릴 때만 번호 +1~+100을 50개씩 동시에 확인해서 정상/지연 주소로만 자동 변경한다.
    인증(Cloudflare) 필요 주소로는 바꾸지 않는다. */
 const RRJO = (() => {
@@ -112,9 +112,13 @@ const RRJO = (() => {
     let r = null;
     // 1.0.8: 먼저 User-Agent 없이 요청 → 앱이 웹뷰에서 Cloudflare를 통과할 때 저장한 쿠키와 웹뷰 User-Agent를 그대로 붙여 준다.
     // (고정 User-Agent를 보내면 앱이 저장된 값을 덮어쓰지 못해 Cloudflare 통과 쿠키가 무효가 됨) 막혔을 때만 고정 User-Agent로 한 번 더.
-    const get = (h) => limit(new Client({ timeout, connectTimeout: 4 }).get(clean(url) + "/", h), (timeout + 1) * 1000).catch(() => null);
+    // 1.0.9: 시간 초과(null)와 접속 실패("ERR")를 구분. Cloudflare 사이트는 앱이 숨은 확인을 돌리느라 응답이 늦어 시간 초과가 남
+    const get = (h) => limit(new Client({ timeout, connectTimeout: 4 }).get(clean(url) + "/", h).catch(() => "ERR"), (timeout + 1) * 1000);
     r = await get({});
-    if (r && blocked(r)) { const r2 = await get({ "User-Agent": UA }); if (r2 && !blocked(r2)) r = r2; }
+    if (r === null) return { state: "timeout", ms: Date.now() - t0 };
+    if (r === "ERR") r = null;
+    // Cloudflare 확인창이면 User-Agent를 바꿔도 소용없으니 다시 요청하지 않는다(시간만 듦). 그 밖의 403 등만 고정 User-Agent로 한 번 더
+    if (r && blocked(r) && !isChallenge(r.body)) { const r2 = await get({ "User-Agent": UA }); if (r2 && r2 !== "ERR" && !blocked(r2)) r = r2; }
     if (!r) return { state: "down", ms: Date.now() - t0 };
     const ms = Date.now() - t0, code = Number(r.statusCode) || 0, body = String(r.body || "");
     const mv = movedTarget(r, url, code, body);
@@ -189,8 +193,10 @@ const RRJO = (() => {
     if ((sameName && t.state === "down" && !t.to) || (strict && t.state === "auth" && stem(hostOf(to)) === stem(host) && numOf(hostOf(to)) > numOf(host))) { const w = await webAlive(to); if (w && w.ok) return { state: "moved", url: clean(to), ms: t.ms, from: clean(from), found: "web" }; }
     return null;
   };
-  const check = async (url, noScan = false, first = null) => {
+  const check = async (url, noScan = false, first = null, cf = false) => {
     const r = first || (await probe(url));
+    // Cloudflare 사이트가 시간 안에 답이 없으면 확인창 처리 중으로 보고 웹뷰 확인·번호 탐색(수 분 걸림)을 건너뛴다
+    if (r.state === "timeout") { if (cf) return { state: "wait", url: clean(url), ms: r.ms }; r.state = "down"; }
     if (r.title && !r.to) rememberTitle(url, r.title);
     delete r.body;
     // 웹은 새 주소로 넘어가는데 앱 요청은 옛 주소에 머무는 경우: 넘어간 주소로 바꾼다
@@ -219,19 +225,22 @@ const RRJO = (() => {
       const orig = current(ext, origGet);
       if (!parse(orig)) return;
       const cur = learned(orig), ok = readJson(OK_KEY);
-      if (ok.url === cur && ok.state !== "down" && Date.now() - Number(ok.t || 0) < RECHECK_MS) return;
-      const r = await check(cur);
+      // Cloudflare 막힘(auth/wait)은 기억해 두지 않고 매번 다시 본다: 사용자가 웹뷰에서 통과했으면 바로 정상으로 바뀌어야 하니까
+      if (ok.url === cur && !["down", "auth", "wait"].includes(ok.state) && Date.now() - Number(ok.t || 0) < RECHECK_MS) return;
+      const r = await check(cur, false, null, isCf(ext));
       if (r.state === "moved") {
         const m = readJson(MAP_KEY); m[orig] = r.url; writeJson(MAP_KEY, m);
         // 언제 어디서 어디로 바뀌었는지 기록 (설정 화면 "지금 쓰는 주소"에 보여줌)
         const lg = readJson(LOG_KEY); lg[orig] = { from: cur, to: r.url, t: Date.now() }; writeJson(LOG_KEY, lg);
         writeJson(OK_KEY, { url: r.url, t: Date.now(), state: r.found || "ok" });
       } else writeJson(OK_KEY, { url: cur, t: Date.now(), state: r.state });
+      return r.state;
     } catch (e) {}
   };
+  const isCf = (ext) => { try { if (ext.source && ext.source.hasCloudflare) return true; const d = typeof mangayomiSources !== "undefined" && mangayomiSources.find((x) => ext.source && x.id === ext.source.id); return !!(d && d.hasCloudflare); } catch (e) { return false; } };
   // ── 설정 화면 맨 위 "지금 쓰는 주소" 줄 ──
   const fmt = (t) => { const d = new Date(Number(t)); if (!Number(t) || isNaN(d.getTime())) return ""; const p = (n) => String(n).padStart(2, "0"); return (d.getMonth() + 1) + "/" + d.getDate() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); };
-  const STATE_KO = { ok: "정상", slow: "열리지만 느림", auth: "Cloudflare 확인 필요", web: "웹뷰로만 열림(Cloudflare 확인 필요할 수 있음)", down: "안 열림" };
+  const STATE_KO = { ok: "정상", slow: "열리지만 느림", auth: "Cloudflare 확인 필요", wait: "응답 없음(Cloudflare 확인 필요할 수 있음)", web: "웹뷰로만 열림(Cloudflare 확인 필요할 수 있음)", down: "안 열림" };
   const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
   const addrInfo = (ext, origGet) => {
     const raw = clean(origGet.call(ext)), orig = current(ext, origGet);
@@ -247,7 +256,7 @@ const RRJO = (() => {
   };
   // ── Cloudflare 확인창 안내 ──
   const CF_RE = /cloudflare|cf-chl|cf-turnstile|just a moment|HTTP\s*\(?\s*(?:403|503)\b/i;
-  const authNow = (ext, origGet) => { try { const o = current(ext, origGet), now = parse(o) ? learned(o) : o, ok = readJson(OK_KEY); return ok.url === now && (ok.state === "auth" || ok.state === "web") && Date.now() - Number(ok.t || 0) < RECHECK_MS; } catch (e) { return false; } };
+  const authNow = (ext, origGet) => { try { const o = current(ext, origGet), now = parse(o) ? learned(o) : o, ok = readJson(OK_KEY); return ok.url === now && (ok.state === "auth" || ok.state === "web" || ok.state === "wait") && Date.now() - Number(ok.t || 0) < RECHECK_MS; } catch (e) { return false; } };
   const cfError = (ext, origGet, e) => {
     let host = ""; try { const o = current(ext, origGet); host = hostOf(parse(o) ? learned(o) : o); } catch (x) {}
     const why = e ? String((e && e.message) || e).slice(0, 160) : "";
@@ -255,6 +264,7 @@ const RRJO = (() => {
     err.rrjoCf = true; return err;
   };
   // 소스 클래스에 설치: baseUrl을 학습된 주소로 바꾸고, 사이트에 접속하는 함수 앞에서 한 번 점검
+  const FAST = ["getPopular", "getLatestUpdates", "search", "getDetail"];
   const install = (Cls) => {
     const proto = Cls.prototype;
     const d = Object.getOwnPropertyDescriptor(proto, "baseUrl");
@@ -266,7 +276,10 @@ const RRJO = (() => {
       const f = proto[name];
       if (typeof f !== "function") continue;
       proto[name] = async function (...a) {
-        await ensure(this, origGet);
+        const st = await ensure(this, origGet);
+        // 1.0.9: 방금 점검에서 Cloudflare 확인창(또는 확인 중 무응답)이면 목록 요청(앱이 숨은 확인을 2번씩 돌려 1분 가까이 걸림)을 하지 않고 바로 안내.
+        // 웹뷰로 페이지를 읽는 소스(CloudflarePage, 예: 티비룸)와 그림/본문/영상 읽기는 웹뷰 우회가 있어서 제외
+        if ((st === "auth" || st === "wait") && FAST.includes(name) && typeof CloudflarePage === "undefined") throw cfError(this, origGet, null);
         let r;
         try { r = await f.apply(this, a); } catch (e) {
           if (e && e.rrjoCf) throw e;
