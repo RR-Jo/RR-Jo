@@ -24,7 +24,7 @@ function run(file, { passed, cfSites, browserOnly = [], pref = {} }) {
     if (browserOnly.includes(hh)) return /Mozilla/.test(useUa) ? { statusCode: 200, body: real, headers: {} } : { statusCode: 403, body: 'blocked', headers: {} };
     throw new Error('down');
   };
-  const ctx = { console, Date, Math, JSON, Promise, setTimeout, Set, Map, Object, String, Number, RegExp, Array, Error, Uint8Array, Uint32Array, BigInt,
+  const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Set, Map, Object, String, Number, RegExp, Array, Error, Uint8Array, Uint32Array, BigInt,
     SharedPreferences: class { getString(k, d) { return store[k] ?? d } setString(k, v) { store[k] = v } get(k) { return pref[k] } },
     Client: class { async get(u, h) { return answer(u, h); } async post(u, h) { return answer(u, h); } },
     Document: class { constructor() { this.body = { select: () => [], selectFirst: () => null, text: '' }; } },

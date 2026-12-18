@@ -25,7 +25,7 @@ const want = { j_real_wfwf553: 'https://wfwf556.com', a_button_only: 'https://wf
   for (const [name, pages] of Object.entries(S)) {
     const store = { rrjo_signal_title: JSON.stringify({ wfwf: '늑대닷컴 - 최신 웹툰' }) }; let n = 0;
     const host = (u) => (/^https?:\/\/([^\/:?#]+)/i.exec(u) || [])[1];
-    const ctx = { console, Date, Math, JSON, Promise, setTimeout, Set, Object, String, Number, RegExp, Array,
+    const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Set, Object, String, Number, RegExp, Array,
       SharedPreferences: class { getString(k, d) { return store[k] ?? d } setString(k, v) { store[k] = v } get() {} },
       Client: class { async get(u) { n++; const p = pages[host(u)]; if (p == null) throw new Error('down'); return { statusCode: 200, body: p, headers: {} }; } },
       // WebView 흉내: 페이지가 있으면 열림(자동 이동이 있으면 그쪽으로 이동), 없으면 안 열림
