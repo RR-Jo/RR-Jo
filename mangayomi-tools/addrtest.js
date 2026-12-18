@@ -7,7 +7,7 @@ const cf = '<html><head><title>Just a moment...</title></head><body><div id="cf-
 const host = (u) => (/^https?:\/\/([^\/:?#]+)/i.exec(u) || [])[1];
 function make({ pages, setting = '', web = {}, popular, cfSrc = false }) {
   const store = { rrjo_signal_title: JSON.stringify({ wfwf: '늑대닷컴 - 최신 웹툰' }) };
-  const ctx = { console, Date, Math, JSON, Promise, setTimeout, Set, Object, String, Number, RegExp, Array, Error,
+  const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Set, Object, String, Number, RegExp, Array, Error,
     SharedPreferences: class { getString(k, d) { return store[k] ?? d } setString(k, v) { store[k] = v } get(k) { return k === 'site_url' ? setting : undefined } },
     Client: class { async get(u) { const p = pages[host(u)]; if (p === 'HANG') return new Promise(() => {}); if (p == null) throw new Error('down'); return { statusCode: p === cf ? 403 : 200, body: p, headers: {} }; } },
     sendMessage: async (m, a) => { const u = JSON.parse(a)[0]; return web[host(u)] || ''; } };
@@ -32,7 +32,7 @@ const T = [
   ['B_옛_설정주소_대신_새기본', async () => {
     const e = make({ pages: { 'wfwf556.com': real }, setting: 'https://wfwf553.com', popular: ok });
     await e.getPopular(1); const p = e.getSourcePreferences();
-    return p.length === 2 && p[1].key === 'site_url' && /옛 주소 wfwf553\.com 대신/.test(p[0].editTextPreference.summary) && p[0].editTextPreference.title.endsWith('wfwf556.com') ? '' : JSON.stringify(p[0]);
+    return p.length === 3 && p[1].key === 'rrjo_engine_off' && p[2].key === 'site_url' && /옛 주소 wfwf553\.com 대신/.test(p[0].editTextPreference.summary) && p[0].editTextPreference.title.endsWith('wfwf556.com') ? '' : JSON.stringify(p[0]);
   }],
   ['C_그대로일때', async () => {
     const e = make({ pages: { 'wfwf556.com': real }, popular: ok });
