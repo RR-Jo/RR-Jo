@@ -31,3 +31,5 @@ jobs:
           node mangayomi-tools/addrtest.js mangayomi-tools/engine.js | tee /tmp/b.txt
           grep -q '결과: 12/12' /tmp/a.txt && grep -q '결과: 11/11' /tmp/b.txt
           node mangayomi-tools/uatest.js .
+          node mangayomi-tools/loadtest.js mangayomi-tools/engine.js | tee /tmp/c.txt
+          grep -q '결과: 4/4' /tmp/c.txt
