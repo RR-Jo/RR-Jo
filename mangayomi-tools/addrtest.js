@@ -66,6 +66,15 @@ const T = [
     try { await e.getPopular(1); } catch (x) {} pages['wfwf556.com'] = real; // 웹뷰에서 통과
     const r = await e.getPopular(1); return r.list.length ? '' : '목록 없음';
   }],
+  // 1.0.13: Cloudflare를 안 쓰는 소스(티비착 등)는 확인창을 직접 봤을 때만 Cloudflare 안내
+  ['L_NEG_CF없는소스_403은_원래오류', async () => {
+    const e = make({ pages: { 'wfwf556.com': real }, popular: async () => { throw new Error('사이트 요청에 실패했습니다 (HTTP 403).'); } });
+    try { await e.getPopular(1); return '오류가 안 남'; } catch (x) { return x.message === '사이트 요청에 실패했습니다 (HTTP 403).' ? '' : x.message; }
+  }],
+  ['M_NEG_CF없는소스_웹뷰로만열림도_원래오류', async () => {
+    const e = make({ pages: {}, web: { 'wfwf556.com': 'ok' }, popular: async () => { throw new Error('사이트 요청에 실패했습니다 (HTTP 502).'); } });
+    try { await e.getPopular(1); return '오류가 안 남'; } catch (x) { return x.message === '사이트 요청에 실패했습니다 (HTTP 502).' ? '' : x.message; }
+  }],
 ];
 (async () => {
   let pass = 0;

@@ -29,7 +29,7 @@ jobs:
         run: |
           node mangayomi-tools/noticetest.js mangayomi-tools/engine.js | tee /tmp/a.txt
           node mangayomi-tools/addrtest.js mangayomi-tools/engine.js | tee /tmp/b.txt
-          grep -q '결과: 12/12' /tmp/a.txt && grep -q '결과: 9/9' /tmp/b.txt
+          grep -q '결과: 12/12' /tmp/a.txt && grep -q '결과: 11/11' /tmp/b.txt
           node mangayomi-tools/uatest.js .
           node mangayomi-tools/loadtest.js mangayomi-tools/engine.js | tee /tmp/c.txt
           grep -q '결과: 6/6' /tmp/c.txt
