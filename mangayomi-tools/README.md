@@ -7,7 +7,7 @@
 | oldaddr.py | 기본 주소가 바뀐 소스는 바로 전 주소를 옛 주소 목록에 자동 추가 + 버전 +1, 소스 파일과 index.json 주소가 다른지 검사 | 검사만: `python3 mangayomi-tools/oldaddr.py .` / 고치기: `... --fix` |
 | noticetest.js | 주소 안내 페이지·몰래 리다이렉트 모의 테스트 12개 | `node mangayomi-tools/noticetest.js mangayomi-tools/engine.js` |
 | uatest.js | 웹뷰에서 Cloudflare 통과 후 앱 목록이 되는지(토끼 계열 실제 소스 파일로) 모의 테스트 7개 | `node mangayomi-tools/uatest.js .` |
-| addrtest.js | "지금 쓰는 주소" 표시 + Cloudflare 안내 모의 테스트 11개(1.0.9 빠른 안내 포함) | `node mangayomi-tools/addrtest.js mangayomi-tools/engine.js` |
+| addrtest.js | 주소 자동 변경 + Cloudflare 안내 모의 테스트 9개(1.0.12: 설정 화면에 엔진이 줄을 덧붙이지 않는지 포함. 망가요미 0.9.615는 덧붙인 줄 때문에 앱이 튕김) | `node mangayomi-tools/addrtest.js mangayomi-tools/engine.js` |
 | loadtest.js | 사이트가 안 열리는 폰에서 소스를 누를 때 엔진이 요청을 쏟아내지 않는지(동시 요청 4개, 숨은 웹뷰 1개, 탐색 30분에 한 번) 모의 테스트 6개(1.0.11: 요청 뒤 남은 타이머 0개, 점검 끄기 스위치 포함) | `node mangayomi-tools/loadtest.js mangayomi-tools/engine.js` |
 
 주소 바꾸는 순서: 소스 파일 기본 주소 + index.json baseUrl 수정 → `oldaddr.py . --fix` (옛 주소 목록 추가·버전 올림 자동) → 올리기.
