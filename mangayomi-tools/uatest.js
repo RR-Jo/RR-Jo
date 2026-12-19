@@ -41,16 +41,16 @@ async function popular(file, srcName, opt) {
   try { await e.getPopular(1); return { ok: true, sent }; } catch (x) { return { ok: false, msg: x.message, sent }; }
 }
 const T = [
-  ['A_토끼만화_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki41.com'] }); return r.ok ? '' : r.msg; }],
-  ['B_토끼웹툰_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 웹툰', { passed: true, cfSites: ['toki41.com'] }); return r.ok ? '' : r.msg; }],
-  ['C_SBXH_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/manga/toki.js', 'SBXH 만화', { passed: true, cfSites: ['toki41.com'] }); return r.ok ? '' : r.msg; }],
-  ['D_토끼소설_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/novel/tokinovel.js', 'Toki 소설', { passed: true, cfSites: ['toki41.com'] }); return r.ok || !/Cloudflare|403|WebView/i.test(r.msg) ? '' : r.msg; }], // 가짜 사이트는 소설 목록 JSON을 안 주므로 Cloudflare만 넘으면 통과
-  ['E_앱요청이_웹뷰UA를_씀', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki41.com'] }); return r.sent.some((s) => s.ua === WEBVIEW_UA) ? '' : JSON.stringify(r.sent.slice(0, 3)); }],
-  ['F_NEG_통과전엔_CF안내', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: false, cfSites: ['toki41.com'] }); return !r.ok && /Cloudflare 확인 화면|WebView/.test(r.msg) ? '' : '안내 없음: ' + r.msg; }],
+  ['A_토끼만화_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki42.com'] }); return r.ok ? '' : r.msg; }],
+  ['B_토끼웹툰_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 웹툰', { passed: true, cfSites: ['toki42.com'] }); return r.ok ? '' : r.msg; }],
+  ['C_SBXH_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/manga/toki.js', 'SBXH 만화', { passed: true, cfSites: ['toki42.com'] }); return r.ok ? '' : r.msg; }],
+  ['D_토끼소설_웹뷰통과후_목록', async () => { const r = await popular('mangayomi/novel/tokinovel.js', 'Toki 소설', { passed: true, cfSites: ['toki42.com'] }); return r.ok || !/Cloudflare|403|WebView/i.test(r.msg) ? '' : r.msg; }], // 가짜 사이트는 소설 목록 JSON을 안 주므로 Cloudflare만 넘으면 통과
+  ['E_앱요청이_웹뷰UA를_씀', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki42.com'] }); return r.sent.some((s) => s.ua === WEBVIEW_UA) ? '' : JSON.stringify(r.sent.slice(0, 3)); }],
+  ['F_NEG_통과전엔_CF안내', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: false, cfSites: ['toki42.com'] }); return !r.ok && /Cloudflare 확인 화면|WebView/.test(r.msg) ? '' : '안내 없음: ' + r.msg; }],
   ['G_뉴토끼_CF없는곳_고정UA로_됨', async () => { const r = await popular('mangayomi/manga/toki.js', 'Newtoki 웹툰', { passed: false, cfSites: [], browserOnly: ['newtoki1.org'] }); return r.ok ? '' : r.msg; }],
   // 1.0.34: 처음 깔 때 기본값이던 sbxh-cdn이 폰 설정에 남아 있으면 죽은 CDN 주소로 가서 Toki만 안 뜨던 문제
-  ['H_옛CDN설정_토끼만화도_직접접속', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki41.com'], pref: { site: 'sbxh_cdn' } }); return r.ok && r.sent.every((s) => s.host === 'toki41.com') ? '' : (r.msg || JSON.stringify(r.sent.map((s) => s.host))); }],
-  ['I_옛CDN설정_토끼소설도_직접접속', async () => { const r = await popular('mangayomi/novel/tokinovel.js', 'Toki 소설', { passed: true, cfSites: ['toki41.com'], pref: { site: 'sbxh_cdn' } }); return r.sent.length && r.sent.every((s) => s.host === 'toki41.com') ? '' : JSON.stringify(r.sent.map((s) => s.host)); }],
+  ['H_옛CDN설정_토끼만화도_직접접속', async () => { const r = await popular('mangayomi/manga/toki.js', 'Toki 만화', { passed: true, cfSites: ['toki42.com'], pref: { site: 'sbxh_cdn' } }); return r.ok && r.sent.every((s) => s.host === 'toki42.com') ? '' : (r.msg || JSON.stringify(r.sent.map((s) => s.host))); }],
+  ['I_옛CDN설정_토끼소설도_직접접속', async () => { const r = await popular('mangayomi/novel/tokinovel.js', 'Toki 소설', { passed: true, cfSites: ['toki42.com'], pref: { site: 'sbxh_cdn' } }); return r.sent.length && r.sent.every((s) => s.host === 'toki42.com') ? '' : JSON.stringify(r.sent.map((s) => s.host)); }],
 ];
 (async () => {
   let pass = 0;
