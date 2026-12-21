@@ -401,9 +401,9 @@
     "name": "티비착",
     "lang": "ko",
     "baseUrl": "https://tvchak208.com",
-    "version": "1.0.15",
+    "version": "1.0.16",
     "isNsfw": false,
-    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/anime/tvchak.js?v=1.0.15",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/anime/tvchak.js?v=1.0.16",
     "iconUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi/icons/anime.png?v=1",
     "apiUrl": "https://raw.githubusercontent.com/RR-Jo/RR-Jo/main/mangayomi"
   },
